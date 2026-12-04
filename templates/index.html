@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">I</span><div><strong>InvenTrack</strong><small>STOCK MANAGEMENT</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav active" href="#dashboard">▦ &nbsp; Dashboard</a>
+      <a class="nav" href="#products">▤ &nbsp; Products</a>
+      <div class="sidebar-note"><span class="pulse"></span> Local database connected</div>
+      <div class="sidebar-bottom">Inventory made simple.</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">OVERVIEW</div><h1>Inventory Dashboard</h1><p class="subheading">Monitor products, stock levels and inventory value.</p></div>
+        <div class="date-chip" id="today"></div>
+      </header>
+
+      <section class="stats" id="dashboard">
+        <article class="stat-card"><div class="stat-top"><span>Total products</span><span class="stat-icon purple">▤</span></div><strong id="productCount">0</strong><small>Unique products in inventory</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Total units</span><span class="stat-icon blue">▦</span></div><strong id="totalUnits">0</strong><small>Units currently in stock</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Inventory value</span><span class="stat-icon green">₹</span></div><strong id="inventoryValue">₹0.00</strong><small>Price × quantity</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Low-stock items</span><span class="stat-icon orange">!</span></div><strong id="lowStockCount">0</strong><small>Products below 5 units</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel add-panel">
+          <div class="panel-heading"><div><h2>Add a product</h2><p>Enter the details to add a new item.</p></div><span class="plus">＋</span></div>
+          <form id="addForm">
+            <label for="name">Product name</label>
+            <input id="name" name="name" placeholder="e.g. Wireless Mouse" maxlength="100" required>
+            <div class="form-row">
+              <div><label for="price">Price (₹)</label><input id="price" name="price" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+              <div><label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="0" step="1" placeholder="0" required></div>
+            </div>
+            <button class="primary-btn" type="submit">＋ &nbsp; Add product</button>
+            <p class="form-message" id="formMessage" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <article class="panel stock-panel">
+          <div class="panel-heading"><div><h2>Stock alerts</h2><p>Products with fewer than 5 units.</p></div><span class="alert-icon">!</span></div>
+          <div id="lowStockList" class="low-stock-list"><div class="empty-state">No low-stock products.</div></div>
+        </article>
+      </section>
+
+      <section class="panel products-panel" id="products">
+        <div class="products-heading"><div><h2>Product inventory</h2><p>Search, review and update your stock.</p></div>
+          <div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Search products..." aria-label="Search products"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>PRODUCT</th><th>UNIT PRICE</th><th>QUANTITY</th><th>STOCK STATUS</th><th>ACTIONS</th></tr></thead>
+            <tbody id="productTable"><tr><td colspan="5" class="empty-state">Loading inventory...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-footer"><span id="resultCount">0 products</span><span>Low stock threshold: 5 units</span></div>
+      </section>
+      <footer>InvenTrack <span>•</span> Inventory Management System</footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
